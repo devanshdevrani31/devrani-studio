@@ -1,5 +1,6 @@
 """Manual render and reviewed publication commands for GitHub Actions."""
 import hashlib
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -33,22 +34,51 @@ def render():
     (folder/'caption.txt').write_text(caption,encoding='utf-8')
 
 
+def schedule(ids, start):
+    if not 1 <= len(ids) <= 7 or len(set(ids))!=len(ids) or not all(i.isdecimal() for i in ids):
+        raise ValueError('Use one to seven different run IDs.')
+    if not start:
+        if len(ids)!=1:
+            raise ValueError('Multiple drafts require a start time.')
+        return [None]
+    date = datetime.strptime(start,'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+    now = datetime.now(timezone.utc)
+    if date < now + timedelta(minutes=10) or date + timedelta(days=len(ids)-1) > now+timedelta(days=365):
+        raise ValueError('Schedule at least ten minutes ahead and within a year.')
+    return [(date+timedelta(days=i)).strftime('%Y-%m-%dT%H:%M:%SZ') for i in range(len(ids))]
+
+
 def publish():
     token, profile = (os.environ.get(k,'').strip() for k in ['UPLOAD_POST_API_KEY','UPLOAD_POST_PROFILE'])
     if not token or not profile:
         sys.exit('Set both Upload-Post secrets first.')
-    folder = Path('reviewed')
+    ids = os.environ['RUN'].split(',')
+    dates = schedule(ids, os.environ.get('START_UTC','').strip())
+    for run, date in zip(ids, dates):
+        deliver(Path('reviewed')/run, date, profile, token)
+
+
+def deliver(folder, date, profile, token):
     video = folder/'reel.mp4'
     caption = (folder/'caption.txt').read_text(encoding='utf-8')
     uid = hashlib.sha256(profile.encode()+video.read_bytes()).hexdigest()
     headers = {'Authorization':'Apikey '+token,'Idempotency-Key':uid}
     base = 'https://api.upload-post.com/api/'
+    data = {'user':profile,'platform[]':'instagram','media_type':'REELS','title':caption,'request_id':uid}
+    if date:
+        data['scheduled_date'] = date
+    else:
+        data['async_upload'] = 'true'
     with video.open('rb') as f:
         response = requests.post(base+'upload',headers=headers,files={'video':('reel.mp4',f,'video/mp4')},
-                                 data={'user':profile,'platform[]':'instagram','media_type':'REELS',
-                                       'title':caption,'async_upload':'true','request_id':uid},
+                                 data=data,
                                  timeout=120,allow_redirects=False)
     response.raise_for_status()
+    if date:
+        if response.status_code != 202 or not response.json().get('job_id'):
+            sys.exit('Schedule unconfirmed. Verify the calendar before retrying.')
+        print(f'Schedule accepted for {date}. Verify delivery in Upload-Post.')
+        return
     request_id = response.json().get('request_id',uid)
     for _ in range(50):
         time.sleep(6)

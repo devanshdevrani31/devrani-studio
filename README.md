@@ -27,8 +27,13 @@ Open http://127.0.0.1:8788. Edit the three shots, adjust the score and save the 
 
 The [pizza preview](https://www.instagram.com/nateassets/reel/DhHwed6A2U5/) starts on a moving cutter. One slice for eight people sounds absurd until the rest of the team appears. The [car wash preview](https://www.instagram.com/nateassets/reel/DhHCrFRgU1W/) shows a bucket tipping over a clean hood. The kids want to earn their pay, giving the customer a reason to make a mess. Both use a shouted interruption, short centered words, rapid back-and-forth and a rising male vocal when dialogue drops out. Instagram displayed Original audio. The public previews looped before a full ending could be verified.
 
-Our edit starts with an apparent mistake, delays the explanation, then cuts to a realistic AI detail at six seconds. Keep the same prop across that cut. The score pulls back before the reveal and resolves on the close-up. For a dialogue version record an original two-voice exchange over the first six seconds and lower music behind it.
+Our edit starts with an apparent mistake, delays the explanation, then cuts to a realistic AI detail at eight seconds. Keep the same prop across that cut. The score pulls back before the reveal and resolves on the close-up. For a dialogue version record an original two-voice exchange over the first six seconds and lower music behind it.
 
 Post one reviewed story per day. After 24 hours record watch time, shares per thousand views, profile visits and follows. Compare the jacket and cup episodes as object hooks, train and bakery episodes as dialogue hooks. Repeat a strong premise with a different object before drawing conclusions. Pitch custom shorts first, then offer reusable templates. Test paid credits only after measuring actual generation costs including failed takes.
 
 The extras folder contains a separate cat-led pilot. Never publish drafts as real events. Verify the destination and current platform disclosure tools before publishing.
+
+
+## Schedule a reviewed week
+
+Enter one to seven reviewed Make a Reel run IDs separated by commas without spaces in Publish reviewed Reel. Fill start_utc with a future UTC timestamp in YYYY-MM-DDTHH:MM:SSZ format. For example, 17:00 UTC means 5 PM UTC. Each successive video is scheduled 24 hours later. Blank time permits just one immediate publish. Type PUBLISH only after checking the linked profile and all files. If a batch stops partway through, check the Upload-Post calendar before retrying. Accepted schedules run on Upload-Post after GitHub finishes. No laptop or scheduled GitHub runner is needed. A scheduled job is not proof of publication.

@@ -13,7 +13,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent
 ART = ROOT / 'web/story.png'
-DURATIONS = (2, 4, 4)
+DURATIONS = (2, 6, 2)
 LENGTH = sum(DURATIONS)
 MODEL = 'https://queue.fal.run/minimax/h3-max-turbo/'
 
@@ -36,19 +36,18 @@ def score(path, mood):
         target += level * signal * env
 
     if mood != 'silent':
-        for beat in range(12):
+        for beat in range(15):
             t = beat / 2
-            if beat < 11:
-                note(t, [45, 50, 43][beat//4], .27, .7)
-                note(t+.24, [72, 76, 79, 81, 77, 74, 69, 72, 71, 74, 79][beat], .18, .55)
-                if mood == 'bounce':
-                    note(t, 40, .28, .17, 'tap')
-                    note(t+.375, 64, .06, .075, 'tap')
+            note(t, [45, 50, 43, 43][beat//4], .27, .7)
+            note(t+.24, [72, 76, 79, 81, 77, 74, 69, 72, 71, 74, 79, 77, 74, 76, 79][beat], .18, .55)
+            if mood == 'bounce':
+                note(t, 40, .28, .17, 'tap')
+                note(t+.375, 64, .06, .075, 'tap')
         # A breath before the cut, then the melody resolves above a major chord.
-        for chord_at, chord in [(6, [48,55,64,71]), (8, [41,53,60,69])]:
+        for chord_at, chord in [(8, [48,55,64,71])]:
             for i, key in enumerate(chord):
                 note(chord_at + i*.04, key, .20, 3.9, 'pad')
-        for t, key in [(6,84),(6.5,83),(6.75,79),(7.5,76),(8,81),(8.5,79),(9,72)]:
+        for t, key in [(8,84),(8.5,83),(8.75,79),(9.25,76)]:
             note(t, key, .23, 1.6)
             note(t+.18, key, .055, 1.6)
     mix[-22050:] *= np.linspace(1,0,22050)
@@ -69,7 +68,7 @@ Style: Pop,Arial Black,85,&H00FFFFFF,&H000000FF,&H00101010,&H70000000,-1,0,0,0,1
 Style: Label,Arial,35,&H00FFFFFF,&H000000FF,&H70101010,&H80000000,-1,0,0,0,100,100,2,0,1,2,1,8,50,50,180,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:06.00,0:00:10.00,Label,,0,0,0,,AI-GENERATED
+Dialogue: 1,0:00:08.00,0:00:10.00,Label,,0,0,0,,AI-GENERATED
 """
     def stamp(t):
         return f'0:00:{t:05.2f}'
@@ -77,7 +76,7 @@ Dialogue: 1,0:00:06.00,0:00:10.00,Label,,0,0,0,,AI-GENERATED
     for i, (line, duration) in enumerate(zip(captions, DURATIONS)):
         clean = ' '.join(line.translate(str.maketrans('', '', '{}\\')).upper().split())
         chunks = textwrap.wrap(clean, width=15)
-        first = start + (.48 if i == 2 else 0)
+        first = start + (.18 if i == 2 else 0)
         step = (duration - (first-start) - .18) / max(len(chunks),1)
         for k, words in enumerate(chunks):
             a = first + k*step

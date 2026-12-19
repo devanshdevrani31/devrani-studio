@@ -3,8 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       run:
-        description: Numeric run ID of a reviewed Make a Reel draft
+        description: One reviewed render run ID, or up to 7 comma-separated IDs for a daily schedule
         required: true
+        type: string
+      start_utc:
+        description: First posting time in UTC (YYYY-MM-DDTHH:MM:SSZ). Blank posts one Reel now.
+        required: false
         type: string
       confirmation:
         description: Type PUBLISH to post to the Instagram account connected to UPLOAD_POST_PROFILE
@@ -31,13 +35,17 @@ jobs:
           RUN: ${{ inputs.run }}
         run: |
           set -eu
-          [[ "$RUN" =~ ^[0-9]+$ ]]
-          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '[.path,.event,.head_branch,.conclusion] | join(" ")')" = ".github/workflows/render.yml workflow_dispatch main success"
-          gh run download "$RUN" -n reel -D reviewed
+          [[ "$RUN" =~ ^[0-9]+(,[0-9]+){0,6}$ ]]
+          IFS=',' read -ra ids <<< "$RUN"
+          for id in "${ids[@]}"; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '[.path,.event,.head_branch,.conclusion] | join(" ")')" = ".github/workflows/render.yml workflow_dispatch main success"
+            gh run download "$id" -n reel -D "reviewed/$id"
+          done
       - run: python -m pip install 'requests>=2.32,<3'
       - name: Publish reviewed MP4 and caption
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           UPLOAD_POST_PROFILE: ${{ secrets.UPLOAD_POST_PROFILE }}
           RUN: ${{ inputs.run }}
+          START_UTC: ${{ inputs.start_utc }}
         run: python remote.py publish

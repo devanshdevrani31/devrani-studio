@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id)
 const stories = await (await fetch('/episodes.json')).json()
 const api = await (await fetch('/api/status')).json()
 const labels = ['Hook','Build','Reveal']
-const durations = [2,4,4]
+const durations = [2,6,2]
 const character = 'Rio, a fictional 26-year-old man with warm brown skin, wavy black hair, a black tee and thin silver chain'
 const style = ['Expressive high-end 3D cartoon, cinematic lighting, tactile fur. Start mid-action.',
   'Expressive high-end 3D cartoon, cinematic lighting, tactile fur. Follow the subject at eye level.',
@@ -13,7 +13,7 @@ const cards = labels.map((label,i)=>{
   const card=$('shot').content.firstElementChild.cloneNode(true)
   card.querySelector('b').textContent=label
   card.querySelector('small').textContent=i===2?'Photoreal':'3D cartoon'
-  card.querySelector('time').textContent=['0–2s','2–6s','6–10s'][i]
+  card.querySelector('time').textContent=['0–2s','2–8s','8–10s'][i]
   $('shots').append(card)
   return card
 })
