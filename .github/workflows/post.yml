@@ -1,0 +1,43 @@
+name: Publish reviewed Reel
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Numeric run ID of a reviewed Make a Reel draft
+        required: true
+        type: string
+      confirmation:
+        description: Type PUBLISH to post to the Instagram account connected to UPLOAD_POST_PROFILE
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: publish-instagram
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'PUBLISH'
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the reviewed run and retrieve its files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run }}
+        run: |
+          set -eu
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '[.path,.event,.head_branch,.conclusion] | join(" ")')" = ".github/workflows/render.yml workflow_dispatch main success"
+          gh run download "$RUN" -n reel -D reviewed
+      - run: python -m pip install 'requests>=2.32,<3'
+      - name: Publish reviewed MP4 and caption
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_POST_PROFILE: ${{ secrets.UPLOAD_POST_PROFILE }}
+          RUN: ${{ inputs.run }}
+        run: python remote.py publish

@@ -1,0 +1,47 @@
+name: Make a Reel
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Story number in web/episodes.json
+        type: choice
+        options: ['1','2','3','4','5','6','7']
+        required: true
+      mode:
+        description: Pilot is free and uses day 1 only. Motion sends 3 paid requests to fal.
+        type: choice
+        options: [pilot, paid-motion]
+        default: pilot
+        required: true
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 55
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install -r requirements.txt
+      - name: Produce draft
+        env:
+          FAL_KEY: ${{ inputs.mode == 'paid-motion' && secrets.FAL_KEY || '' }}
+          EPISODE: ${{ inputs.episode }}
+          MODE: ${{ inputs.mode }}
+        run: python remote.py render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: |
+            renders/draft/reel.mp4
+            renders/draft/caption.txt
+          retention-days: 7
+          if-no-files-found: error

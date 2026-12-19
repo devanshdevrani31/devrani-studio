@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devrani Studio · Reel editor</title>
+<link rel="icon" href="/avatar.png"><link rel="stylesheet" href="/studio.css">
+<script type="module" src="/studio.js"></script></head>
+<body>
+<header><nav><b><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#c6f974"/><path d="M9 7h6a9 9 0 0 1 0 18H9z" fill="#141510"/><path d="M13 11l8 5-8 5z" fill="#c6f974"/></svg>Devrani <span>Studio</span></b>
+<div class="grow"></div><button id="week">7-day series</button><button id="pack">Export prompts ↓</button><img src="avatar.png" alt="Rio"></nav></header>
+<main>
+<section>
+<div class="line"><small id="day"></small><span class="grow"></span><span id="saved">Saved locally</span></div>
+<input id="title" aria-label="Story title" maxlength="60">
+<details id="cast"><summary><img src="avatar.png" alt=""><b>Character & setting</b> <span class="grow"></span><span id="characterLabel">Rio</span></summary>
+<label>Recurring character<textarea id="cat" maxlength="350"></textarea></label>
+<label>Location and props<textarea id="place" maxlength="350"></textarea></label>
+<label id="refBox"><input id="ref" type="checkbox"> Use the three pilot frames as visual references</label>
+</details>
+<div class="line heading"><h2>Storyboard</h2><span class="grow"></span><span>3 shots &nbsp;·&nbsp; 10 seconds</span></div>
+<div id="shots"></div>
+<div class="line music"><span class="note">♫</span><b>Original score</b><span class="grow"></span><select id="mood" aria-label="Original score"><option value="bounce">Tiptoe · 120 BPM</option><option value="soft">Soft plucks</option><option value="silent">No music</option></select></div>
+<details><summary>Instagram caption</summary><textarea aria-label="Instagram caption" id="post"></textarea><button id="copy">Copy caption</button></details>
+</section>
+<aside>
+<div class="line"><h2 id="preview">Pilot preview</h2><span class="grow"></span><small>9:16 &nbsp; / &nbsp; 1080p</small></div>
+<video id="video" controls playsinline preload="auto" src="/pilot.mp4"></video>
+<p id="info" role="status">Still storyboard with timed captions and music</p>
+<div class="line actions"><button id="render">Rebuild preview</button><a id="download" href="/pilot.mp4" download="Devrani-pilot.mp4">Save MP4 ↓</a></div>
+<button id="animate" class="primary">✦ &nbsp; Generate AI motion</button>
+</aside>
+</main>
+<dialog id="modal"><div class="line"><h2 id="modalTitle"></h2><span class="grow"></span><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<template id="shot"><article><div class="still"></div><div class="content">
+<div class="line"><b></b><small></small><span class="grow"></span><time></time></div>
+<input maxlength="60" class="words" aria-label="On-screen caption" placeholder="On-screen caption">
+<textarea maxlength="480" aria-label="Shot direction"></textarea></div></article></template>
+</body></html>
+
