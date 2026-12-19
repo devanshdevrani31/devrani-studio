@@ -1,5 +1,11 @@
 # Devrani Studio
 
+## Dialogue pilot · Visiting Hours
+
+For actual animated dialogue, select episode 1 and **paid-kling-dialogue** in Make a Reel. This is a separate story from the still example. The workflow submits two [Kling Standard](https://fal.ai/models/fal-ai/kling-video/v3/standard/text-to-video/api) requests with sound using FAL_KEY. At $0.126 per second, 13 generated seconds cost about $1.64 before retries. It keeps ten cartoon seconds and two realistic seconds. It retains native voices and ambience. Review the wording, timing and character continuity before posting. The edit adds dialogue captions only. Use the platform's AI disclosure controls and keep the disclosure in the post caption.
+
+Alternatively use [the Higgsfield shot sheet](Visiting%20Hours/Higgsfield.txt) to produce the two clips, save them as cartoon.mp4 and reality.mp4 in Visiting Hours, then run `python visiting_hours.py` for local editing. Add your own licensed music.wav there before running or choose a song in Instagram. Music is optional. No keys are needed to edit existing clips. The local browser editor below still uses the original silent model and the still fallback.
+
 A local, single-user Reel editor and two manual GitHub workflows. Rio is fictional. The sample is a timed storyboard with original music and captions. Full character motion requires a paid generation provider. No voice track, customer accounts, billing or public hosting are included.
 
 ## Local editor

@@ -8,9 +8,9 @@ on:
         options: ['1','2','3','4','5','6','7']
         required: true
       mode:
-        description: Pilot is free and uses day 1 only. Motion sends 3 paid requests to fal.
+        description: Pilot uses stills. Paid Kling dialogue uses day 1 only (Visiting Hours, 13 billed seconds). Paid motion uses silent shots.
         type: choice
-        options: [pilot, paid-motion]
+        options: [pilot, paid-motion, paid-kling-dialogue]
         default: pilot
         required: true
 permissions:
@@ -33,7 +33,7 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Produce draft
         env:
-          FAL_KEY: ${{ inputs.mode == 'paid-motion' && secrets.FAL_KEY || '' }}
+          FAL_KEY: ${{ inputs.mode != 'pilot' && secrets.FAL_KEY || '' }}
           EPISODE: ${{ inputs.episode }}
           MODE: ${{ inputs.mode }}
         run: python remote.py render

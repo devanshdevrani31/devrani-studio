@@ -14,6 +14,14 @@ def render():
     from movie import ROOT, animated_clip, assemble
     number = int(os.environ['EPISODE'])
     mode = os.environ['MODE']
+    if mode=='paid-kling-dialogue':
+        if number != 1:
+            raise ValueError('Select episode 1 for Visiting Hours.')
+        from visiting_hours import generate, edit
+        folder = ROOT/'renders/draft'
+        generate(folder)
+        edit(folder,folder)
+        return
     if not 1 <= number <= 7 or mode not in ('pilot','paid-motion'):
         raise ValueError('Invalid draft selection')
     if mode=='pilot' and number!=1:

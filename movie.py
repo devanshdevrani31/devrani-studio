@@ -68,7 +68,6 @@ Style: Pop,Arial Black,85,&H00FFFFFF,&H000000FF,&H00101010,&H70000000,-1,0,0,0,1
 Style: Label,Arial,35,&H00FFFFFF,&H000000FF,&H70101010,&H80000000,-1,0,0,0,100,100,2,0,1,2,1,8,50,50,180,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:08.00,0:00:10.00,Label,,0,0,0,,AI-GENERATED
 """
     def stamp(t):
         return f'0:00:{t:05.2f}'
@@ -97,7 +96,6 @@ def panel(i):
 
 
 def animated_clip(folder, i, prompt, reference):
-    headers = {'Authorization': 'Key ' + os.environ['FAL_KEY']}
     args = dict(prompt=prompt, duration=DURATIONS[i], resolution='768P')
     if reference:
         jpg = run(['-i', str(ART), '-vf', panel(i), '-frames:v','1','-q:v','2',
@@ -106,6 +104,11 @@ def animated_clip(folder, i, prompt, reference):
     else:
         args['aspect_ratio'] = '9:16'
     endpoint = MODEL + ('image-to-video' if reference else 'text-to-video')
+    fetch_video(folder,i,endpoint,args)
+
+
+def fetch_video(folder, i, endpoint, args):
+    headers = {'Authorization': 'Key ' + os.environ['FAL_KEY']}
     job = requests.post(endpoint, json=args, headers=headers,timeout=60,allow_redirects=False)
     job.raise_for_status()
     info = job.json()

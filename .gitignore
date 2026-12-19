@@ -4,3 +4,5 @@ __pycache__/
 renders/
 *.log
 *.tmp
+Visiting Hours/*
+!Visiting Hours/Higgsfield.txt

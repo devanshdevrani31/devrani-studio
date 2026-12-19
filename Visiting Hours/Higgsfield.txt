@@ -1,0 +1,33 @@
+VISITING HOURS   /   12 seconds   /   9:16
+
+Generate A and B separately with Kling 3.0. Use the same single yellow sunflower with a blue ribbon across the cut. Use two different renders to force the visual change. Do not feed the cartoon frame into B.
+
+A   /   Multi-shot on, native sound on, 10 seconds
+Copy each paragraph below into a separate shot. The durations include speech. Use English. No music, subtitles, title cards or logos in this clip.
+
+[3] Polished expressive 3D cartoon in a late afternoon flower market. Open mid-action as Rio, a fictional young man with dark curls, black tee and thin silver chain, lifts the whole metal bucket of yellow sunflowers tied with blue ribbons. Water sloshes. Whip up to the older woman selling them in a green apron. She grabs the handle and says, startled, “wait! the whole bucket?” Natural English lip sync. Street noise only. No text or music.
+
+[2] Same 3D cartoon, sunny flower stall. Reverse angle. Rio, dark curls and black tee, steadies the metal bucket against his hip, nods once and says in a warm young male voice, “every single one.” His lips match the words. The woman in the green apron lets go. Leaves rustle. No text or music.
+
+[2] Same 3D cartoon. Close-up on the older flower seller in the green apron. She raises one eyebrow, leans over the yellow flowers and asks with a teasing smile, “how many dates have you got?” Only she speaks. Natural English mouth movement. No text or music.
+
+[3] Same 3D cartoon, reverse angle. Rio, dark curls and black tee, smiles, looks down and says softly, “none. it's visiting hours.” He draws a single sunflower tied with a blue ribbon out of the bucket and extends it toward the lens until the yellow petals fill the center. End on the petals. No music or text.
+
+B   /   Single shot, 3 seconds, native sound on. Use the first 2 seconds.
+
+[3] Photoreal handheld phone footage in a sunlit hospital room, natural skin texture, fluorescent room tone. Begin with a yellow sunflower tied with a blue ribbon filling the center. A young adult's hand in a black short sleeve offers the flower across an empty visitor chair to an elderly woman in a hospital bed. She immediately takes it and smiles, eyes crinkling, before two seconds. Slight focus hunt. No visible face of the giver. No speech, no music, no lettering. No illustration or animation style.
+
+EDIT
+
+Save the original exports in this folder as cartoon.mp4 and reality.mp4. For the local edit, run python visiting_hours.py from the project root. The program keeps both original soundtracks, adds short centered dialogue captions and cuts directly on the flower. The caption timing assumes the lines were delivered as directed. Verify the actual voices before posting.
+
+MUSIC
+
+Listen first to the pizza and car wash previews in README.md. Both bring a sung phrase forward after rapid speech. Their track title was unavailable. For this story, audition a warm, upbeat pop track with a male vocal pickup and a strong downbeat. Try 120 BPM so 10 seconds covers five bars. Align the first big sung note with the hospital cut. Leave the first “wait!” exposed. Keep the track far below speech and bring it up as the flower changes hands. Use audio you have permission to publish. Optional local file music.wav should start exactly 10 seconds before that note and last at least 12 seconds. Otherwise add music in Instagram. No synthetic pluck loop.
+
+POST CAPTION
+
+She thought he had a date. He had a whole floor to visit. 🌻
+
+An original AI short. The hospital scene is fictional too.
+
