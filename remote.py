@@ -12,6 +12,7 @@ import requests
 
 def render():
     from movie import ROOT, animated_clip, assemble
+    from reels import episode_art
     number = int(os.environ['EPISODE'])
     mode = os.environ['MODE']
     if mode=='paid-kling-dialogue':
@@ -24,8 +25,6 @@ def render():
         return
     if not 1 <= number <= 7 or mode not in ('pilot','paid-motion'):
         raise ValueError('Invalid draft selection')
-    if mode=='pilot' and number!=1:
-        raise ValueError('Only episode one has pilot artwork.')
     title, place, *shots = json.loads((ROOT/'web/episodes.json').read_text(encoding='utf-8'))[number-1]
     folder = ROOT/'renders/draft'
     folder.mkdir(parents=True,exist_ok=True)
@@ -37,7 +36,7 @@ def render():
                     'Cinematic stylized 3D cartoon. Rio is a fictional 26-year-old man with warm brown skin, wavy black hair, black tee and thin silver chain.')
             prompt = f'{look} Setting: {place}. {action} Single vertical shot, no lettering.'
             animated_clip(folder,i,prompt,number==1)
-    assemble(folder,[s[0] for s in shots],motion=mode=='paid-motion')
+    assemble(folder,[s[0] for s in shots],motion=mode=='paid-motion',art=episode_art(number))
     caption = f'{shots[0][0]}\n\n{title} • Episode {number}\nOriginal AI story. The realistic ending is AI-generated too.'
     (folder/'caption.txt').write_text(caption,encoding='utf-8')
 

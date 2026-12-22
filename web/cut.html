@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My video · Devrani Studio</title>
+  <link rel="icon" href="/avatar.png">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/cut.css">
+  <script type="module" src="/cut.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="Devrani Studio storyboards">
+      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+        <path fill="currentColor" d="M3 3h14a15 15 0 0 1 0 30H3v-8l7-7-7-7z"/>
+        <path fill="#131415" d="M14 10.5 26 18l-12 7.5z"/>
+      </svg>Devrani <span>Studio</span>
+    </a>
+    <a href="/" class="plain">Storyboards</a>
+    <a id="another" href="/cut" hidden>My videos</a>
+  </header>
+  <main>
+    <section id="landing">
+      <div class="eyebrow">Instagram Reels &nbsp; / &nbsp; Local editor</div>
+      <h1>Edit my video</h1>
+      <p>Pick one video. Studio finds a highlight of up to 10 seconds and prepares a vertical MP4. You choose the final cut.</p>
+      <div id="drop">
+        <svg class="glyph" aria-hidden="true"><use href="/icons.svg#video"/></svg>
+        <h2>Drop a video here</h2>
+        <p>MP4 or MOV · 1 second to 5 minutes · Up to 512 MB</p>
+        <input id="file" type="file" accept=".mp4,.mov,.m4v" hidden>
+        <button id="pick" class="primary">Choose video</button>
+        <button id="sample" class="plain">Try a Studio sample</button>
+      </div>
+      <p id="progress" role="status"></p>
+      <p>Studio saves a local working copy under Devrani Studio in app data. Nothing is posted or sent to a service.</p>
+      <section id="recent" hidden><h2>Recent edits on this device</h2><div></div></section>
+    </section>
+    <section id="workspace" hidden>
+      <div>
+        <div class="eyebrow">Local edit &nbsp; / &nbsp; Instagram Reels</div>
+        <h1 id="name"></h1>
+        <p class="meta" id="meta"></p>
+        <fieldset id="settings">
+          <section class="block">
+            <div class="row"><h2>Trim <span id="length"></span></h2><button id="reset" class="plain">Use suggested cut</button></div>
+            <div id="strip">
+              <img alt="" id="frames">
+              <div id="selection"></div>
+              <input type="range" min="0" step="1" id="slide" aria-label="Move the selected interval">
+            </div>
+            <div class="row axis"><span>0:00</span><span id="duration"></span></div>
+            <div class="grid times">
+              <label>Start (s)<input type="number" id="start" min="0" step="0.1" required></label>
+              <label>End (s)<input type="number" id="end" min="1" step="0.1" required></label>
+              <label>Framing<select id="frame">
+                <option value="fill">Center crop</option><option value="fit">Fit full frame</option>
+              </select></label>
+            </div>
+            <p id="trimNote"></p>
+          </section>
+          <section class="block">
+            <h2>Audio</h2>
+            <div class="grid">
+              <label>Sound from video<select id="audio">
+                <option value="original">Keep original audio</option>
+                <option value="mute">Mute original audio</option>
+                <optgroup label="Replace with Kokoro" id="voices">
+                  <option value="duet">Two voices</option><option value="heart">Heart</option><option value="michael">Michael</option>
+                </optgroup>
+              </select></label>
+              <label>Music<select id="music">
+                <option value="silent">No music</option><option value="groove">Side Pocket</option>
+                <option value="bounce">Tiptoe</option><option value="soft">Soft plucks</option>
+              </select></label>
+            </div>
+            <p id="audioNote"></p>
+          </section>
+          <details class="block" id="captions">
+            <summary>On-screen captions <span>Optional</span></summary>
+            <p>These lines appear in the video. Kokoro reads them when you choose a replacement voice.</p>
+            <div class="lines">
+              <label>Opening<input maxlength="60" id="first"></label>
+              <label>Middle<input maxlength="60" id="middle"></label>
+              <label>Ending<input maxlength="60" id="last"></label>
+            </div>
+          </details>
+        </fieldset>
+        <section class="block">
+          <h2><label for="post">Post caption</label></h2>
+          <textarea id="post" maxlength="2200" rows="3" placeholder="Write your Instagram caption"></textarea>
+          <p>Editable starter text. Changes here don't require a new MP4.</p>
+        </section>
+        <p id="savedNote" role="status"></p>
+      </div>
+      <aside>
+        <div class="row preview-title"><h2>Review</h2><span id="format">9:16 · 1080 × 1920</span></div>
+        <div id="monitor">
+          <video id="preview" playsinline controls controlslist="nodownload" preload="auto" aria-label="Review vertical cut" hidden></video>
+          <div id="placeholder"><svg class="glyph" aria-hidden="true"><use href="/icons.svg#video"/></svg><span></span></div>
+        </div>
+        <p id="info" role="status"></p>
+        <button id="build" class="primary">Build local MP4</button>
+        <label id="reviewCheck" hidden><input type="checkbox" id="approved"> I approve this cut and caption</label>
+        <div class="actions" id="actions" hidden>
+          <a class="primary" id="get" download>Download MP4</a>
+          <button id="copy">Copy caption</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,38 +1,108 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Devrani Studio · Reel editor</title>
-<link rel="icon" href="/avatar.png"><link rel="stylesheet" href="/studio.css">
-<script type="module" src="/studio.js"></script></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devrani Studio · Reel editor</title>
+  <link rel="icon" href="/avatar.png">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+</head>
 <body>
-<header><nav><b><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#c6f974"/><path d="M9 7h6a9 9 0 0 1 0 18H9z" fill="#141510"/><path d="M13 11l8 5-8 5z" fill="#c6f974"/></svg>Devrani <span>Studio</span></b>
-<div class="grow"></div><button id="week">7-day series</button><button id="pack">Export prompts ↓</button><img src="avatar.png" alt="Rio"></nav></header>
-<main>
-<section>
-<div class="line"><small id="day"></small><span class="grow"></span><span id="saved">Saved locally</span></div>
-<input id="title" aria-label="Story title" maxlength="60">
-<details id="cast"><summary><img src="avatar.png" alt=""><b>Character & setting</b> <span class="grow"></span><span id="characterLabel">Rio</span></summary>
-<label>Recurring character<textarea id="cat" maxlength="350"></textarea></label>
-<label>Location and props<textarea id="place" maxlength="350"></textarea></label>
-<label id="refBox"><input id="ref" type="checkbox"> Use the three pilot frames as visual references</label>
-</details>
-<div class="line heading"><h2>Storyboard</h2><span class="grow"></span><span>3 shots &nbsp;·&nbsp; 10 seconds</span></div>
-<div id="shots"></div>
-<div class="line music"><span class="note">♫</span><b>Original score</b><span class="grow"></span><select id="mood" aria-label="Original score"><option value="bounce">Tiptoe · 120 BPM</option><option value="soft">Soft plucks</option><option value="silent">No music</option></select></div>
-<details><summary>Instagram caption</summary><textarea aria-label="Instagram caption" id="post"></textarea><button id="copy">Copy caption</button></details>
-</section>
-<aside>
-<div class="line"><h2 id="preview">Pilot preview</h2><span class="grow"></span><small>9:16 &nbsp; / &nbsp; 1080p</small></div>
-<video id="video" controls playsinline preload="auto" src="/pilot.mp4"></video>
-<p id="info" role="status">Still storyboard with timed captions and music</p>
-<div class="line actions"><button id="render">Rebuild preview</button><a id="download" href="/pilot.mp4" download="Devrani-pilot.mp4">Save MP4 ↓</a></div>
-<button id="animate" class="primary">✦ &nbsp; Generate AI motion</button>
-</aside>
-</main>
-<dialog id="modal"><div class="line"><h2 id="modalTitle"></h2><span class="grow"></span><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
-<template id="shot"><article><div class="still"></div><div class="content">
-<div class="line"><b></b><small></small><span class="grow"></span><time></time></div>
-<input maxlength="60" class="words" aria-label="On-screen caption" placeholder="On-screen caption">
-<textarea maxlength="480" aria-label="Shot direction"></textarea></div></article></template>
+  <header>
+    <button id="menu" class="icon" aria-label="Open library"><i data-icon="menu"></i></button>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+        <path fill="currentColor" d="M3 3h14a15 15 0 0 1 0 30H3v-8l7-7-7-7z"/>
+        <path fill="#131415" d="M14 10.5 26 18l-12 7.5z"/>
+      </svg>Devrani <span>Studio</span>
+    </div>
+    <div id="saved"><i data-icon="save"></i><span>Saved locally</span></div>
+    <button id="export"><i data-icon="download"></i>Export<i data-icon="down"></i></button>
+    <button id="animate" class="primary"><i data-icon="spark"></i>Generate motion</button>
+  </header>
+  <button id="shade" hidden aria-label="Close library"></button>
+  <nav aria-label="Reel library">
+    <a class="primary" id="importVideo" href="/cut"><i data-icon="video"></i>Edit my video</a>
+    <button id="new"><i data-icon="plus"></i>New reel</button>
+    <a id="review" hidden href="/review/"><i data-icon="play"></i>Voiceover cuts</a>
+    <div class="row"><h2>Library</h2><button class="icon" id="search" aria-label="Find a reel"><i data-icon="search"></i></button></div>
+    <input id="query" type="search" aria-label="Search reels" hidden placeholder="Search reels">
+    <div id="library"></div>
+    <button id="guide" class="plain"><i data-icon="code"></i>Work with Codex</button>
+  </nav>
+  <main>
+    <section id="editor">
+      <div class="row title">
+        <h1><input id="title" aria-label="Reel title" maxlength="60" placeholder="Untitled reel" size="1"></h1>
+        <button id="rename" class="icon" aria-label="Rename reel"><i data-icon="edit"></i></button>
+        <button id="undo" class="icon" aria-label="Undo"><i data-icon="undo"></i></button>
+        <button id="redo" class="icon" aria-label="Redo"><i data-icon="redo"></i></button>
+      </div>
+      <div class="metadata"><i data-icon="video"></i>3 shots<span></span><i data-icon="clock"></i>10 seconds<span></span><i data-icon="screen"></i>9:16</div>
+      <div id="tabs">
+        <button data-panel="storyboard" aria-pressed="true"><i data-icon="board"></i>Storyboard</button>
+        <button data-panel="cast"><i data-icon="user"></i>Cast & setting</button>
+        <button data-panel="caption"><i data-icon="text"></i>Post caption</button>
+      </div>
+      <div id="storyboard"><div id="shots"></div></div>
+      <div id="cast" hidden class="panel">
+        <label>Character<textarea id="cat" maxlength="350" rows="4"></textarea></label>
+        <label>Setting and props<textarea id="place" maxlength="350" rows="4"></textarea></label>
+        <label id="refBox"><input id="ref" type="checkbox"> Use these frames as references for paid motion</label>
+        <p>These notes guide the generated shots and appear in your prompt pack. The local edit keeps the original visuals.</p>
+      </div>
+      <div id="caption" hidden class="panel">
+        <label>Post caption<textarea id="post" maxlength="2200" rows="8"></textarea></label>
+        <button id="copy"><i data-icon="copy"></i>Copy caption</button>
+      </div>
+      <div class="music">
+        <div class="note"><i data-icon="music"></i></div>
+        <label>Soundtrack<select id="mood" aria-label="Soundtrack">
+          <option value="groove">Side Pocket · 120 BPM</option><option value="bounce">Tiptoe · 120 BPM</option>
+          <option value="soft">Soft plucks</option><option value="silent">No music</option>
+        </select></label><div id="wave" aria-hidden="true"></div>
+        <label id="voiceBox">Voiceover<select id="voice" aria-label="Voiceover">
+          <option value="off">Music only</option><option value="duet">Two voices</option>
+          <option value="heart">Heart</option><option value="michael">Michael</option>
+        </select></label>
+      </div>
+    </section>
+    <aside>
+      <div class="row preview-title"><h2>Preview</h2><span id="format">1080 × 1920</span></div>
+      <div id="player">
+        <div id="screen">
+          <video id="video" playsinline preload="auto" aria-label="Reel preview"></video>
+          <div id="still" hidden><div class="picture"></div><strong></strong></div>
+          <button class="overlay" id="overlay" aria-label="Play preview"><i data-icon="play"></i></button>
+        </div>
+        <div class="controls">
+          <input type="range" min="0" max="10" step=".01" value="0" id="seek" aria-label="Playback position">
+          <div class="row">
+            <button id="play" class="icon" aria-label="Play"><i data-icon="play"></i></button>
+            <time id="elapsed">0:00</time><time> / 0:10</time>
+            <button id="sound" class="icon" aria-label="Mute"><i data-icon="sound"></i></button>
+            <button id="expand" class="icon" aria-label="Full screen"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+      </div>
+      <p id="info" role="status">Loading your library…</p>
+      <button id="render" hidden><i data-icon="refresh"></i>Build local MP4</button>
+      <a id="download" href="/just-a-tap.mp4" download hidden><i data-icon="download"></i>Download MP4</a>
+    </aside>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="row"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div id="body"></div>
+  </dialog>
+  <template id="shot">
+    <article>
+      <button class="thumb picture"><span></span></button>
+      <div class="content">
+        <div class="row"><strong></strong><b></b><small></small><time></time></div>
+        <input maxlength="60" class="words" placeholder="On-screen caption">
+        <textarea maxlength="480" rows="2" placeholder="Describe the action"></textarea>
+      </div>
+    </article>
+  </template>
 </body></html>
-

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voiceover cuts · Devrani Studio</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+      <path fill="#ffda61" d="M3 3h14a15 15 0 0 1 0 30H3v-8l7-7-7-7z"/>
+      <path fill="#131415" d="M14 10.5 26 18l-12 7.5z"/>
+    </svg>
+    <b>Devrani <span>Studio</span></b>
+    <a id="editor" href="/" hidden>Back to editor</a>
+  </header>
+  <main>
+    <div class="top">
+      <h1>Voiceover cuts</h1>
+      <span>Local review · Nothing posted</span>
+    </div>
+    <div class="workspace">
+      <nav aria-label="Choose a video">
+        <!-- items -->
+      </nav>
+      <section>
+        <video playsinline controls preload="metadata" aria-label="Selected video"></video>
+        <div class="details">
+          <small id="counter"></small>
+          <h2></h2>
+          <p id="type"></p>
+          <div class="caption">
+            <h3>Instagram caption</h3>
+            <p id="text"></p>
+            <button id="copy">Copy caption</button>
+          </div>
+          <a id="save" download>Download MP4 ↓</a>
+          <div class="step"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

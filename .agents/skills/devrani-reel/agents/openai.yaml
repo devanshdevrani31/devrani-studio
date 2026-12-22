@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devrani Reel"
+  short_description: "Turn a brief into an editable vertical Reel"
+  default_prompt: "Use $devrani-reel to storyboard a ten-second Reel about a busker who stops playing just before the chorus."
